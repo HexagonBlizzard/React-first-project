@@ -13,17 +13,17 @@ const math = {
             this.w = w_temp;
             this.i = i_temp;
             return this;
-        }
+        } // Умножение
         plus(a: ComplexNumber) {
             this.w += a.w;
             this.i += a.i;
             return this;
-        }
+        } // Сложение
         minus(a: ComplexNumber) {
             this.w -= a.w;
             this.i -= a.i;
             return this;
-        }
+        } // Вычитание
     }
 }
 export default math;

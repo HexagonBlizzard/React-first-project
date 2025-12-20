@@ -11,7 +11,7 @@ export default function HomePage() {
       <CanvasBG/>
       <SpaceAroundContainer>
         <GradientButtonRot45 gradientSize={170} text={'Kнonka1'}/>
-        <GradientButtonRot45 gradientSize={170} text={'Kнonka228'}/>
+        <GradientButtonRot45 gradientSize={170} text={'Kнonka2'}/>
         <GradientButtonRot45 gradientSize={170} text={'Kнonka3'}/>
         <GradientButtonRot45 gradientSize={170} text={'NAPointless\nButton'} onClick={() => router.push('/something')}/>
       </SpaceAroundContainer>

@@ -7,6 +7,14 @@ interface GradientParams {
   color2?: string;
   gradientSize?: number;
 }
+interface CustomCurrentContextCSSProperties extends React.CSSProperties {
+  '--x': string;
+  '--y': string;
+  '--color1': string;
+  '--color2': string;
+  '--gradientSize' : string;
+  [key: `--${string}`]: string; // для любых CSS переменных
+}
 
 export default function GradientButton({color1, color2, gradientSize} : GradientParams) {
   const buttonRef = useRef(null);
@@ -23,20 +31,19 @@ export default function GradientButton({color1, color2, gradientSize} : Gradient
     const y = (e.clientY - rect.top);
     setCoords({ x, y });
   }, []);
-
-  return (
-    <button
-      ref={buttonRef}
-      className="gradient-button"
-      style={
-        {
+  let elementStyle : CustomCurrentContextCSSProperties = {
           '--x': `${coords.x}px`,
           '--y': `${coords.y}px`,
           '--color1': color1,
           '--color2': color2,
           '--gradientSize' : `${gradientSize}%`,
-        }
-      }
+        };
+
+  return (
+    <button
+      ref={buttonRef}
+      className="gradient-button"
+      style={elementStyle}
       onMouseMove={handleMouseMove}
     >
       Наведи на меня
